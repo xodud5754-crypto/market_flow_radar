@@ -1,12 +1,13 @@
-name: Market Flow Radar V2
+name: Market Flow Radar V3
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "15 0 * * *"      # 09:15 KST daily
-    - cron: "40 9 * * 1-5"    # 18:40 KST weekdays
+    - cron: "15 0 * * *"      # 09:15 KST daily live check
+    - cron: "40 9 * * 1-5"    # 18:40 KST weekdays live check
+    - cron: "30 23 * * 6"     # 08:30 KST Sunday weekly backtest refresh
 
 permissions:
   contents: read
@@ -45,3 +46,30 @@ jobs:
             market-flow-report.json
           if-no-files-found: warn
           retention-days: 14
+
+  backtest-v3:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.schedule == '30 23 * * 6'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run V3 event-study backtest
+        run: python backtest_v3.py
+
+      - name: Upload V3 backtest results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-flow-backtest-v3
+          path: backtest_results/
+          if-no-files-found: warn
+          retention-days: 30
