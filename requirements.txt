@@ -1,0 +1,6 @@
+pandas>=2.2,<3.0
+numpy>=2.0,<3.0
+yfinance>=0.2.65
+pykrx>=1.0.51
+requests>=2.32
+PyYAML>=6.0
