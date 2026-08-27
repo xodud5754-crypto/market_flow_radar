@@ -1,4 +1,4 @@
-name: Market Flow Radar V3
+name: Market Flow Radar V4
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   schedule:
     - cron: "15 0 * * *"      # 09:15 KST daily live check
     - cron: "40 9 * * 1-5"    # 18:40 KST weekdays live check
-    - cron: "30 23 * * 6"     # 08:30 KST Sunday weekly backtest refresh
+    - cron: "30 23 * * 6"     # 08:30 KST Sunday weekly validation refresh
 
 permissions:
   contents: read
@@ -47,10 +47,10 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-  backtest-v3:
+  validate-signals:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.schedule == '30 23 * * 6'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
 
@@ -65,11 +65,16 @@ jobs:
       - name: Run V3 event-study backtest
         run: python backtest_v3.py
 
-      - name: Upload V3 backtest results
+      - name: Run V4 robust validation
+        run: python backtest_v4.py
+
+      - name: Upload validation results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: market-flow-backtest-v3
-          path: backtest_results/
+          name: market-flow-validation
+          path: |
+            backtest_results/
+            backtest_v4_results/
           if-no-files-found: warn
           retention-days: 30
