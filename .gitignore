@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.venv/
+market-flow-report.csv
+market-flow-report.json
