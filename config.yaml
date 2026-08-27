@@ -1,0 +1,156 @@
+alert_on_off: false
+
+markets:
+  KOSPI:
+    source: krx
+    krx_ticker: "1001"
+    fallback_ticker: "^KS11"
+    params:
+      correction_drawdown: 0.07
+      dd_min_return: 0.005
+      dd_atr: 0.50
+      dd_window: 25
+      dd_cancel_gain: 0.05
+      dd_count: 4
+      ftd_day_min: 4
+      ftd_day_max: 10
+      ftd_min_return: 0.012
+      ftd_atr: 0.85
+      ftd_flow_ratio: 1.05
+      ftd_close_loc: 0.65
+      thrust_ret5_z: 1.50
+      thrust_flow_z: 0.20
+      drain_min_ret10: 0.02
+      drain_obv_pressure: -0.05
+      climax_flow_z: 2.00
+      climax_tr_z: 2.00
+      selling_climax_close_loc_min: 0.45
+      buying_climax_close_loc_max: 0.65
+
+  KOSDAQ:
+    source: krx
+    krx_ticker: "2001"
+    fallback_ticker: "^KQ11"
+    params:
+      correction_drawdown: 0.09
+      dd_min_return: 0.007
+      dd_atr: 0.55
+      dd_window: 25
+      dd_cancel_gain: 0.06
+      dd_count: 4
+      ftd_day_min: 4
+      ftd_day_max: 10
+      ftd_min_return: 0.016
+      ftd_atr: 0.90
+      ftd_flow_ratio: 1.07
+      ftd_close_loc: 0.68
+      thrust_ret5_z: 1.60
+      thrust_flow_z: 0.25
+      drain_min_ret10: 0.03
+      drain_obv_pressure: -0.06
+      climax_flow_z: 2.10
+      climax_tr_z: 2.00
+      selling_climax_close_loc_min: 0.45
+      buying_climax_close_loc_max: 0.65
+
+  S&P500:
+    source: us_index
+    ticker: "^GSPC"
+    volume_proxy: "SPY"
+    params:
+      correction_drawdown: 0.06
+      dd_min_return: 0.002
+      dd_atr: 0.40
+      dd_window: 25
+      dd_cancel_gain: 0.05
+      dd_count: 4
+      ftd_day_min: 4
+      ftd_day_max: 10
+      ftd_min_return: 0.0125
+      ftd_atr: 0.80
+      ftd_flow_ratio: 1.03
+      ftd_close_loc: 0.65
+      thrust_ret5_z: 1.45
+      thrust_flow_z: 0.15
+      drain_min_ret10: 0.015
+      drain_obv_pressure: -0.04
+      climax_flow_z: 2.00
+      climax_tr_z: 2.00
+      selling_climax_close_loc_min: 0.45
+      buying_climax_close_loc_max: 0.65
+
+  NASDAQ:
+    source: us_index
+    ticker: "^IXIC"
+    volume_proxy: "QQQ"
+    params:
+      correction_drawdown: 0.07
+      dd_min_return: 0.003
+      dd_atr: 0.45
+      dd_window: 25
+      dd_cancel_gain: 0.05
+      dd_count: 4
+      ftd_day_min: 4
+      ftd_day_max: 10
+      ftd_min_return: 0.014
+      ftd_atr: 0.82
+      ftd_flow_ratio: 1.03
+      ftd_close_loc: 0.65
+      thrust_ret5_z: 1.50
+      thrust_flow_z: 0.15
+      drain_min_ret10: 0.018
+      drain_obv_pressure: -0.04
+      climax_flow_z: 2.00
+      climax_tr_z: 2.00
+      selling_climax_close_loc_min: 0.45
+      buying_climax_close_loc_max: 0.65
+
+  BTC:
+    source: coinbase
+    product_id: "BTC-USD"
+    params:
+      correction_drawdown: 0.14
+      dd_min_return: 0.015
+      dd_atr: 0.60
+      dd_window: 25
+      dd_cancel_gain: 0.08
+      dd_count: 4
+      ftd_day_min: 4
+      ftd_day_max: 10
+      ftd_min_return: 0.030
+      ftd_atr: 0.95
+      ftd_flow_ratio: 1.08
+      ftd_close_loc: 0.68
+      thrust_ret5_z: 1.60
+      thrust_flow_z: 0.25
+      drain_min_ret10: 0.06
+      drain_obv_pressure: -0.06
+      climax_flow_z: 2.10
+      climax_tr_z: 2.00
+      selling_climax_close_loc_min: 0.42
+      buying_climax_close_loc_max: 0.68
+
+  ETH:
+    source: coinbase
+    product_id: "ETH-USD"
+    params:
+      correction_drawdown: 0.18
+      dd_min_return: 0.020
+      dd_atr: 0.65
+      dd_window: 25
+      dd_cancel_gain: 0.10
+      dd_count: 4
+      ftd_day_min: 4
+      ftd_day_max: 10
+      ftd_min_return: 0.040
+      ftd_atr: 1.00
+      ftd_flow_ratio: 1.10
+      ftd_close_loc: 0.68
+      thrust_ret5_z: 1.65
+      thrust_flow_z: 0.30
+      drain_min_ret10: 0.08
+      drain_obv_pressure: -0.07
+      climax_flow_z: 2.15
+      climax_tr_z: 2.05
+      selling_climax_close_loc_min: 0.42
+      buying_climax_close_loc_max: 0.68
